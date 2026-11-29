@@ -5571,18 +5571,6 @@
    "descripcion": "Envio de dinero por Zelle para Olga Lidia y Noise"
   },
   {
-   "fecha": "6/11/2026",
-   "hora": "21:03:00",
-   "categoria": "Envio Cash",
-   "banco": "Chase Bank",
-   "usuario": "Fernan",
-   "destino": "Noise Santos Perez",
-   "descripcion": "Envio a su hijo Noise (Debeche, Cuba). Zelle recibido de Juan Dominguez Gonzalez (6/11 21:03) y transferido la misma noche; Chase quedo en $0.05",
-   "monto": 100,
-   "fechaSalva": "8/11/2026",
-   "horaSalva": "09:19:55"
-  },
-  {
    "fecha": "15/11/2026",
    "hora": "10:44:12",
    "categoria": "Comida",
@@ -5920,5 +5908,5 @@
   ]
  },
  "version": "V4.51",
- "savedAt": "2026-11-29T20:17:49.000Z"
+ "savedAt": "2026-11-29T20:21:15.000Z"
 }
