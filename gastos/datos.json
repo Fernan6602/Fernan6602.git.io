@@ -6049,6 +6049,30 @@
    "monto": 79.16,
    "fechaSalva": "14/12/2026",
    "horaSalva": "20:48:00"
+  },
+  {
+   "fecha": "19/12/2026",
+   "hora": "10:38:00",
+   "categoria": "Equipos Electronicos",
+   "banco": "Cash",
+   "usuario": "Fernan",
+   "destino": "Best Buy",
+   "descripcion": "Galaxy S26 Ultra para Yadira (256 GB desbloqueado, Best Buy Hialeah; parte en efectivo de la compra total $1,067.31 = $997.49 + $69.82 de impuesto)",
+   "monto": 200.0,
+   "fechaSalva": "19/12/2026",
+   "horaSalva": "15:40:04"
+  },
+  {
+   "fecha": "19/12/2026",
+   "hora": "10:38:00",
+   "categoria": "Equipos Electronicos",
+   "banco": "Best Buy Fernin",
+   "usuario": "Fernan",
+   "destino": "Best Buy",
+   "descripcion": "Galaxy S26 Ultra para Yadira (256 GB desbloqueado, Best Buy Hialeah; parte a la tarjeta Best Buy de Fernin, deuda de Fernando con Fernin a 24 meses sin interes si se paga completo, aprox. $36.14/mes; compra total $1,067.31 = $997.49 + $69.82 de impuesto)",
+   "monto": 867.31,
+   "fechaSalva": "19/12/2026",
+   "horaSalva": "15:40:04"
   }
  ],
  "config": {
@@ -6058,7 +6082,8 @@
    "Bank of America",
    "CrediUnion",
    "Fortiva Credit",
-   "Chase Bank"
+   "Chase Bank",
+   "Best Buy Fernin"
   ],
   "categorias": [
    "Bebidas",
@@ -6075,7 +6100,8 @@
    "Correo Postal USPS",
    "Pasaje Avion",
    "Hyundai",
-   "Entrenamiento Canada"
+   "Entrenamiento Canada",
+   "Equipos Electronicos"
   ],
   "destinos": [
    "RapiCargo",
@@ -6096,9 +6122,10 @@
    "INVICTA AIR CHARTER",
    "Walmart WM Supercenter",
    "Chevron",
-   "CVS pharmacy"
+   "CVS pharmacy",
+   "Best Buy"
   ]
  },
  "version": "V4.51",
- "savedAt": "2026-12-15T01:48:15Z"
+ "savedAt": "2026-12-19T20:40:04Z"
 }
