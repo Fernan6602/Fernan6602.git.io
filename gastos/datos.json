@@ -6069,10 +6069,10 @@
    "banco": "Best Buy Fernin",
    "usuario": "Fernan",
    "destino": "Best Buy",
-   "descripcion": "Galaxy S26 Ultra para Yadira (256 GB desbloqueado, Best Buy Hialeah; parte a la tarjeta Best Buy de Fernin, deuda de Fernando con Fernin a 24 meses sin interes si se paga completo, aprox. $36.14/mes; compra total $1,067.31 = $997.49 + $69.82 de impuesto)",
+   "descripcion": "Galaxy S26 Ultra para Yadira (256 GB desbloqueado, Best Buy Hialeah; parte a la tarjeta Best Buy de Fernin, Fernin tenia unos $612 disponibles y su tarjeta quedo negativa/sobregirada por unos $255 tras el cargo; deuda de Fernando con Fernin a 24 meses sin interes si se paga completo, aprox. $36.14/mes; compra total $1,067.31 = $997.49 + $69.82 de impuesto)",
    "monto": 867.31,
    "fechaSalva": "19/12/2026",
-   "horaSalva": "15:40:04"
+   "horaSalva": "15:41:04"
   }
  ],
  "config": {
@@ -6127,5 +6127,5 @@
   ]
  },
  "version": "V4.51",
- "savedAt": "2026-12-19T20:40:04Z"
+ "savedAt": "2026-12-19T20:41:04Z"
 }
