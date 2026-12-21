@@ -5762,7 +5762,7 @@
       <input type="file" id="logoInput" accept="image/*" style="display:none" onchange="cargarLogo(event)">
       <div class="header-titulo">
         <h1>Control Financiero</h1>
-        <p>Pagos y Gastos — V4.51</p>
+        <p>Pagos y Gastos — V4.52</p>
       </div>
     </div>
     
@@ -6095,7 +6095,9 @@
       <div class="card">Total Pagos: $<span id="totalPagos">0.00</span></div>
       <div class="card" style="background:#f44336">Total Gastos: $<span id="totalGastos">0.00</span></div>
       <div class="card" style="background:#555">Balance: $<span id="balance">0.00</span></div>
+      <div class="card" style="background:#ef6c00">🔧 Trabajos Extra: $<span id="totalExtra">0.00</span></div>
     </div>
+    <div id="listaExtra" style="margin-top:12px"></div>
     <canvas id="grafico" style="max-width:100%;margin-top:12px"></canvas>
   </div>
 
@@ -7768,6 +7770,24 @@ function actualizarResumen(){
   document.getElementById('totalPagos').innerText = totalPagos.toFixed(2);
   document.getElementById('totalGastos').innerText = totalGastos.toFixed(2);
   document.getElementById('balance').innerText = (totalPagos-totalGastos).toFixed(2);
+  pintarTrabajosExtra(anio, mes);
+}
+function pintarTrabajosExtra(anio, mes){
+  const extras = pagos.filter(p => /trabajo extra/i.test(p.descripcion||'') && aplicarFiltroFecha(p, anio, mes));
+  const total = extras.reduce((s,p)=>s+p.monto,0);
+  const elTotal = document.getElementById('totalExtra');
+  const elLista = document.getElementById('listaExtra');
+  if(elTotal) elTotal.innerText = total.toFixed(2);
+  if(!elLista) return;
+  const esc = t => String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  if(!extras.length){ elLista.innerHTML=''; return; }
+  let html = '<h3 style="margin:8px 0;color:#ef6c00">🔧 Trabajos extra fuera de Ultra</h3>';
+  html += '<table style="width:100%;border-collapse:collapse"><tr><th style="text-align:left;padding:6px;border-bottom:2px solid #ef6c00">Fecha</th><th style="text-align:left;padding:6px;border-bottom:2px solid #ef6c00">Trabajo</th><th style="text-align:right;padding:6px;border-bottom:2px solid #ef6c00">Monto</th></tr>';
+  extras.slice().reverse().forEach(p=>{
+    html += '<tr><td style="padding:6px;border-bottom:1px solid #ddd;white-space:nowrap">'+esc(p.fecha)+'</td><td style="padding:6px;border-bottom:1px solid #ddd">'+esc(p.descripcion)+'</td><td style="padding:6px;border-bottom:1px solid #ddd;text-align:right">$'+Number(p.monto).toFixed(2)+'</td></tr>';
+  });
+  html += '<tr><td colspan="2" style="padding:8px 6px;font-weight:bold">Total trabajos extra</td><td style="padding:8px 6px;text-align:right;font-weight:bold;color:#ef6c00">$'+total.toFixed(2)+'</td></tr></table>';
+  elLista.innerHTML = html;
 }
 
 let chart=null;
