@@ -1,7 +1,7 @@
 /* Service worker de la app de gastos (25-oct-2026).
    Estrategia: red primero siempre (nunca sirve copias viejas si hay internet);
    la caché solo se usa como respaldo sin conexión. */
-var CACHE = 'gastos-cache-v1';
+var CACHE = 'gastos-cache-v2';
 
 self.addEventListener('install', function (e) { self.skipWaiting(); });
 
