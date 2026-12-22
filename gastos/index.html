@@ -17,7 +17,7 @@
     });
   }
 </script>
-<title>Control de Pagos y Gastos V4.51</title>
+<title>Control de Pagos y Gastos V4.53</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -5762,7 +5762,7 @@
       <input type="file" id="logoInput" accept="image/*" style="display:none" onchange="cargarLogo(event)">
       <div class="header-titulo">
         <h1>Control Financiero</h1>
-        <p>Pagos y Gastos — V4.52</p>
+        <p>Pagos y Gastos — V4.53</p>
       </div>
     </div>
     
@@ -6096,7 +6096,9 @@
       <div class="card" style="background:#f44336">Total Gastos: $<span id="totalGastos">0.00</span></div>
       <div class="card" style="background:#555">Balance: $<span id="balance">0.00</span></div>
       <div class="card" style="background:#ef6c00">🔧 Trabajos Extra: $<span id="totalExtra">0.00</span></div>
+      <div class="card" style="background:#1565c0">📱 Deuda S26 Ultra — Fernin: $<span id="totalDeudaS26">612.31</span> restante</div>
     </div>
+    <div id="listaDeudaS26" style="margin-top:12px"></div>
     <div id="listaExtra" style="margin-top:12px"></div>
     <canvas id="grafico" style="max-width:100%;margin-top:12px"></canvas>
   </div>
@@ -7771,6 +7773,7 @@ function actualizarResumen(){
   document.getElementById('totalGastos').innerText = totalGastos.toFixed(2);
   document.getElementById('balance').innerText = (totalPagos-totalGastos).toFixed(2);
   pintarTrabajosExtra(anio, mes);
+  pintarDeudaS26();
 }
 function pintarTrabajosExtra(anio, mes){
   const extras = pagos.filter(p => /trabajo extra/i.test(p.descripcion||'') && aplicarFiltroFecha(p, anio, mes));
@@ -7787,6 +7790,38 @@ function pintarTrabajosExtra(anio, mes){
     html += '<tr><td style="padding:6px;border-bottom:1px solid #ddd;white-space:nowrap">'+esc(p.fecha)+'</td><td style="padding:6px;border-bottom:1px solid #ddd">'+esc(p.descripcion)+'</td><td style="padding:6px;border-bottom:1px solid #ddd;text-align:right">$'+Number(p.monto).toFixed(2)+'</td></tr>';
   });
   html += '<tr><td colspan="2" style="padding:8px 6px;font-weight:bold">Total trabajos extra</td><td style="padding:8px 6px;text-align:right;font-weight:bold;color:#ef6c00">$'+total.toFixed(2)+'</td></tr></table>';
+  elLista.innerHTML = html;
+}
+
+function pintarDeudaS26(){
+  const elTotal = document.getElementById('totalDeudaS26');
+  const elLista = document.getElementById('listaDeudaS26');
+  if(!elLista) return;
+  const esc = t => String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const compra = gastos.filter(g => /galaxy s26 ultra/i.test(g.descripcion||''));
+  const deudaInicial = compra.filter(g => /best buy fernin/i.test(g.banco||'')).reduce((s,g)=>s+Number(g.monto||0),0) || 867.31;
+  const efectivo = compra.filter(g => /cash/i.test(g.banco||'')).reduce((s,g)=>s+Number(g.monto||0),0) || 200;
+  const totalCompra = deudaInicial + efectivo;
+  const abonos = gastos.filter(g => /abono deuda s26 ultra/i.test(g.descripcion||''));
+  const pagado = abonos.reduce((s,g)=>s+Number(g.monto||0),0);
+  const restante = Math.max(0, deudaInicial - pagado);
+  const mensualidad = 36.14;
+  const mesesRestantes = restante > 0 ? Math.ceil(restante / mensualidad) : 0;
+  if(elTotal) elTotal.innerText = restante.toFixed(2);
+  const fila = (concepto, monto, estilo) => '<tr><td style="padding:6px;border-bottom:1px solid #ddd;'+(estilo||'')+'">'+concepto+'</td><td style="padding:6px;border-bottom:1px solid #ddd;text-align:right;white-space:nowrap;'+(estilo||'')+'">$'+Number(monto).toFixed(2)+'</td></tr>';
+  let html = '<h3 style="margin:8px 0;color:#1565c0">📱 Deuda S26 Ultra — Fernin</h3>';
+  html += '<p style="margin:4px 0;color:#444">Galaxy S26 Ultra para Yadira, comprado el 19/12/2026 en Best Buy Hialeah. Financiado en la tarjeta Best Buy de Fernin a 24 meses sin interés si se paga completo. Mensualidad calculada: <strong>$36.14</strong>.</p>';
+  html += '<table style="width:100%;border-collapse:collapse"><tr><th style="text-align:left;padding:6px;border-bottom:2px solid #1565c0">Concepto</th><th style="text-align:right;padding:6px;border-bottom:2px solid #1565c0">Monto</th></tr>';
+  html += fila('Compra total (19/12/2026, Best Buy)', totalCompra);
+  html += fila('Pagado en efectivo al comprar', efectivo);
+  html += fila('Deuda inicial con Fernin (tarjeta Best Buy de Fernin)', deudaInicial, 'font-weight:bold');
+  abonos.slice().reverse().forEach(g=>{
+    html += fila('Abono ' + esc(g.fecha) + ' — ' + esc(g.destino||'Fernin'), -Number(g.monto||0));
+  });
+  html += fila('Total abonado a Fernin', pagado);
+  html += fila('RESTANTE POR PAGAR A FERNIN', restante, 'font-weight:bold;color:#1565c0;font-size:1.1em');
+  html += '</table>';
+  html += '<p style="margin:6px 0;color:#444">Al ritmo de $36.14/mes quedan aprox. <strong>' + mesesRestantes + ' meses</strong> de pagos. Para que un abono nuevo se sume solo a este reporte, anótalo en Gastos con la descripción empezando por «Abono deuda S26 Ultra — Fernin».</p>';
   elLista.innerHTML = html;
 }
 
