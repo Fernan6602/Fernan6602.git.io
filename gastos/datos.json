@@ -6095,6 +6095,78 @@
       "monto": 255,
       "fechaSalva": "22/12/2026",
       "horaSalva": "17:56:00"
+    },
+    {
+      "fecha": "23/12/2026",
+      "hora": "12:00:00",
+      "categoria": "Comida",
+      "banco": "Fortiva Credit",
+      "usuario": "Fernan",
+      "destino": "Fresco y Mas",
+      "descripcion": "Fresco y Mas 242 Hialeah (pendiente en Fortiva ...2521; captura 24/12/2026)",
+      "monto": 312.2,
+      "fechaSalva": "24/12/2026",
+      "horaSalva": "13:15:00"
+    },
+    {
+      "fecha": "24/12/2026",
+      "hora": "12:16:00",
+      "categoria": "Envio Barco",
+      "banco": "Fortiva Credit",
+      "usuario": "Fernan",
+      "destino": "Rapid Multiservice",
+      "descripcion": "Caja de miscelaneas a Cuba por Rapid Multiservice Hialeah (pendiente en Fortiva ...2521; una de dos cajas, destinos Debeche y Manana, monto sin asignar a destino; total de ambas $172.52)",
+      "monto": 103.27,
+      "fechaSalva": "24/12/2026",
+      "horaSalva": "13:15:00"
+    },
+    {
+      "fecha": "24/12/2026",
+      "hora": "12:16:00",
+      "categoria": "Envio Barco",
+      "banco": "Fortiva Credit",
+      "usuario": "Fernan",
+      "destino": "Rapid Multiservice",
+      "descripcion": "Caja de miscelaneas a Cuba por Rapid Multiservice Hialeah (pendiente en Fortiva ...2521; una de dos cajas, destinos Debeche y Manana, monto sin asignar a destino; total de ambas $172.52)",
+      "monto": 69.25,
+      "fechaSalva": "24/12/2026",
+      "horaSalva": "13:15:00"
+    },
+    {
+      "fecha": "24/12/2026",
+      "hora": "08:00:00",
+      "categoria": "ATT",
+      "banco": "Bank of America",
+      "usuario": "Fernan",
+      "destino": "ATT Cominicaciones",
+      "descripcion": "AutoPay AT&T diciembre (salio de BofA; quedaron $20.12)",
+      "monto": 120.82,
+      "fechaSalva": "24/12/2026",
+      "horaSalva": "13:15:00"
+    },
+    {
+      "fecha": "24/12/2026",
+      "hora": "11:24:00",
+      "categoria": "Mercancia",
+      "banco": "CrediUnion",
+      "usuario": "Fernan",
+      "destino": "Amazon",
+      "descripcion": "Cargo Amazon pendiente en Visa AACU ...9829 (captura 24/12/2026; saldo posteado $783.57, vence 2/1/2027; pendientes tambien Sunbit $0 x2 y Amazon $0, verificaciones sin cargo)",
+      "monto": 91.6,
+      "fechaSalva": "24/12/2026",
+      "horaSalva": "13:15:00"
+    },
+    {
+      "fecha": "24/12/2026",
+      "hora": "11:22:00",
+      "categoria": "Pago Tarjeta",
+      "banco": "Chase Bank",
+      "usuario": "Fernan",
+      "destino": "Visa American Airlines CU",
+      "descripcion": "Pago a Visa AACU ...9829 desde Chase Bill Pay (programado 24/12/2026, entrega 28/12/2026; fondos: Zelle $20 desde BofA liberado en Chase; metodo de pago de Sunbit cambiado a esta tarjeta el 24/12)",
+      "monto": 20.0,
+      "fechaSalva": "24/12/2026",
+      "horaSalva": "13:15:00"
     }
   ],
   "config": {
@@ -6151,5 +6223,5 @@
     ]
   },
   "version": "V4.51",
-  "savedAt": "2026-12-22T22:57:09Z"
+  "savedAt": "2026-12-24T18:12:24Z"
 }
