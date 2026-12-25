@@ -6172,10 +6172,10 @@
    "fecha": "25/12/2026",
    "hora": "15:56:00",
    "categoria": "Pasaje Avion",
-   "banco": "Sin confirmar",
+   "banco": "Cash",
    "usuario": "Fernan",
    "destino": "Aeropuerto MIA — AeroCuba",
-   "descripcion": "Maletas para Cuba, vuelo 504 MIA-HAV (pagado en el aeropuerto 25/12/2026; metodo sin confirmar)",
+   "descripcion": "Maletas para Cuba, vuelo 504 MIA-HAV (pagado en efectivo en el aeropuerto 25/12/2026)",
    "monto": 240,
    "fechaSalva": "25/12/2026",
    "horaSalva": "15:56:00"
@@ -6235,5 +6235,5 @@
   ]
  },
  "version": "V4.51",
- "savedAt": "2026-12-25T20:56:41Z"
+ "savedAt": "2026-12-25T20:57:47Z"
 }
